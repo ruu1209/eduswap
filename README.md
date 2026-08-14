@@ -1,31 +1,78 @@
 # EduSwap
 
-EduSwap is a campus marketplace platform designed for students to buy, sell, and exchange books, notes, electronics, and daily essentials within their college community.
+> A full-stack campus marketplace built for VIT students to securely buy, sell, and exchange books, notes, electronics, stationery, and other campus essentials.
 
-## Features
+🌐 **Live Demo:** https://eduswap900.netlify.app/
 
-* User Authentication
-* Product Listings
-* Category Filtering
-* Responsive Design
-* Marketplace Dashboard
-* Student-Focused Marketplace
+---
+
+## Overview
+
+EduSwap is a full-stack student marketplace designed to make campus buying and selling more structured and trustworthy.
+
+Instead of relying on scattered WhatsApp groups or informal messages, students can create verified accounts, publish listings, search and filter products, save items, contact sellers, report inappropriate listings, and manage their marketplace activity from one application.
+
+The project was developed as an end-to-end web application covering the complete flow from the frontend interface to backend APIs, authentication, authorization, and database persistence.
+
+---
 
 ## Tech Stack
 
-* React.js
-* JavaScript
-* Tailwind CSS
-* FastAPI
-* MongoDB
+### Frontend
+- React.js
+- JavaScript
+- Tailwind CSS
+- React Router
+- Axios
 
-## Installation
+### Backend
+- Python
+- FastAPI
+- REST APIs
+- Pydantic
+- JWT Authentication
+- bcrypt
 
-```bash
-npm install
-npm start
-```
+### Database
+- MongoDB
+- Motor asynchronous MongoDB driver
 
-## Author
+### Other
+- OTP-based email verification
+- CORS
+- Environment-based configuration
 
-Runjan Bawa
+---
+
+## System Architecture
+
+```text
+                        ┌─────────────────────┐
+                        │        User         │
+                        └──────────┬──────────┘
+                                   │
+                                   ▼
+                        ┌─────────────────────┐
+                        │   React Frontend    │
+                        │   + Tailwind CSS    │
+                        └──────────┬──────────┘
+                                   │
+                              HTTP / REST
+                                   │
+                                   ▼
+                        ┌─────────────────────┐
+                        │   FastAPI Backend   │
+                        └──────────┬──────────┘
+                                   │
+                   ┌───────────────┼────────────────┐
+                   │               │                │
+                   ▼               ▼                ▼
+             Authentication   Business Logic   Authorization
+              JWT + bcrypt       REST APIs      User / Admin
+                   │               │                │
+                   └───────────────┼────────────────┘
+                                   │
+                                   ▼
+                        ┌─────────────────────┐
+                        │       MongoDB       │
+                        └─────────────────────┘
