@@ -26,7 +26,7 @@ function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <div className="min-h-screen flex flex-col bg-[#F9F9F6] text-black">
+        <div className="min-h-screen flex flex-col bg-[#FAFAF8] text-[#1a1a1a]">
           <Navbar />
           <main className="flex-1">
             <Routes>
@@ -52,10 +52,11 @@ function App() {
             toastOptions={{
               style: {
                 background: "#fff",
-                border: "2px solid #000",
+                border: "1px solid #e5e7eb",
                 borderRadius: "8px",
-                boxShadow: "4px 4px 0px 0px rgba(0,0,0,1)",
-                fontWeight: 600,
+                boxShadow: "0 1px 3px 0 rgba(0,0,0,0.1)",
+                fontWeight: 500,
+                color: "#1a1a1a",
               },
             }}
           />

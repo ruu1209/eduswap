@@ -4,24 +4,15 @@
 
 body {
     margin: 0;
-    font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background: #F9F9F6;
-    color: #000;
-}
-
-h1, h2, h3, h4, h5, h6, .font-heading {
-    font-family: 'Outfit', 'Work Sans', sans-serif;
+    background: #FAF9F6; /* Warm, organic cream background */
+    color: #2C3531;      /* Deep charcoal-green body text */
 }
 
 code {
     font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
-}
-
-::selection {
-    background: #A7F3D0;
-    color: #000;
 }
 
 .line-clamp-2 {
@@ -33,26 +24,26 @@ code {
 
 @layer base {
     :root {
-        --background: 60 11% 97%;
-        --foreground: 0 0% 0%;
+        --background: 40 30% 98%;
+        --foreground: 160 10% 18%;
         --card: 0 0% 100%;
-        --card-foreground: 0 0% 0%;
+        --card-foreground: 160 10% 18%;
         --popover: 0 0% 100%;
-        --popover-foreground: 0 0% 0%;
-        --primary: 0 0% 0%;
+        --popover-foreground: 160 10% 18%;
+        --primary: 160 26% 39%;
         --primary-foreground: 0 0% 100%;
-        --secondary: 60 11% 97%;
-        --secondary-foreground: 0 0% 0%;
-        --muted: 0 0% 96%;
-        --muted-foreground: 220 9% 38%;
-        --accent: 154 65% 80%;
-        --accent-foreground: 0 0% 0%;
+        --secondary: 40 20% 96%;
+        --secondary-foreground: 160 10% 18%;
+        --muted: 40 10% 96%;
+        --muted-foreground: 220 9% 46%;
+        --accent: 20 50% 62%;
+        --accent-foreground: 0 0% 100%;
         --destructive: 0 84% 60%;
         --destructive-foreground: 0 0% 100%;
-        --border: 0 0% 0%;
-        --input: 0 0% 0%;
-        --ring: 217 91% 50%;
-        --radius: 0.5rem;
+        --border: 40 10% 90%;
+        --input: 40 10% 90%;
+        --ring: 160 26% 39%;
+        --radius: 0.75rem; /* Friendly, softer corners */
     }
 }
 

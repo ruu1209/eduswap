@@ -14,12 +14,8 @@ const fileToBase64 = (file) =>
 const Profile = () => {
   const { user, refresh } = useAuth();
   const [form, setForm] = useState({
-    name: user?.name || "",
-    branch: user?.branch || "",
-    year: user?.year || "",
-    hostel: user?.hostel || "",
-    phone: user?.phone || "",
-    profile_photo: user?.profile_photo || "",
+    name: user?.name || "", branch: user?.branch || "", year: user?.year || "",
+    hostel: user?.hostel || "", phone: user?.phone || "", profile_photo: user?.profile_photo || "",
   });
   const [busy, setBusy] = useState(false);
 
@@ -45,33 +41,33 @@ const Profile = () => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8" data-testid="profile-page">
-      <h1 className="text-3xl sm:text-4xl font-black tracking-tight mb-6">Edit Profile</h1>
-      <form onSubmit={submit} className="bg-white border-2 border-black rounded-lg shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-6 space-y-4">
+    <div className="max-w-lg mx-auto px-4 sm:px-6 py-8" data-testid="profile-page">
+      <h1 className="text-xl font-semibold text-[#1a1a1a] mb-6">Edit profile</h1>
+      <form onSubmit={submit} className="space-y-4">
         <div className="flex items-center gap-4">
-          <div className="w-20 h-20 border-2 border-black rounded-full overflow-hidden bg-[#FEF08A] flex items-center justify-center font-black text-2xl">
-            {form.profile_photo ? <img src={form.profile_photo} alt="" className="w-full h-full object-cover"/> : (user?.name || "?")[0].toUpperCase()}
+          <div className="w-16 h-16 rounded-full overflow-hidden bg-gray-100 flex items-center justify-center text-lg font-medium text-gray-500">
+            {form.profile_photo ? <img src={form.profile_photo} alt="" className="w-full h-full object-cover" /> : (user?.name || "?")[0].toUpperCase()}
           </div>
-          <label className="bg-white border-2 border-black rounded-md px-4 py-2 font-bold uppercase tracking-wider hover:bg-[#FEF08A] cursor-pointer">
-            Upload photo
-            <input type="file" accept="image/*" className="hidden" onChange={onPhoto} data-testid="profile-photo-input"/>
+          <label className="text-sm text-[#4A7C6F] font-medium cursor-pointer hover:underline">
+            Change photo
+            <input type="file" accept="image/*" className="hidden" onChange={onPhoto} data-testid="profile-photo-input" />
           </label>
         </div>
-        <Field label="Name" value={form.name} onChange={(v) => setForm({ ...form, name: v })} testid="profile-name"/>
+        <Field label="Name" value={form.name} onChange={(v) => setForm({ ...form, name: v })} testid="profile-name" />
         <div>
-          <label className="block text-xs uppercase tracking-[0.15em] font-bold mb-1">Email</label>
-          <input value={user?.email || ""} disabled className="w-full border-2 border-black rounded-md px-3 py-2 bg-[#F9F9F6] text-[#4B5563]"/>
+          <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+          <input value={user?.email || ""} disabled className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-gray-50 text-gray-400" />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Field label="Branch" value={form.branch} onChange={(v) => setForm({ ...form, branch: v })} testid="profile-branch" placeholder="e.g. CSE"/>
-          <Field label="Year" value={form.year} onChange={(v) => setForm({ ...form, year: v })} testid="profile-year" placeholder="e.g. 2nd Year"/>
+          <Field label="Branch" value={form.branch} onChange={(v) => setForm({ ...form, branch: v })} testid="profile-branch" placeholder="e.g. CSE" />
+          <Field label="Year" value={form.year} onChange={(v) => setForm({ ...form, year: v })} testid="profile-year" placeholder="e.g. 2nd Year" />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Field label="Hostel (optional)" value={form.hostel} onChange={(v) => setForm({ ...form, hostel: v })} testid="profile-hostel"/>
-          <Field label="Phone (shared with buyers)" value={form.phone} onChange={(v) => setForm({ ...form, phone: v })} testid="profile-phone"/>
+          <Field label="Hostel (optional)" value={form.hostel} onChange={(v) => setForm({ ...form, hostel: v })} testid="profile-hostel" />
+          <Field label="Phone (shared with buyers)" value={form.phone} onChange={(v) => setForm({ ...form, phone: v })} testid="profile-phone" />
         </div>
-        <button type="submit" disabled={busy} data-testid="save-profile-btn" className="bg-black text-white border-2 border-black rounded-md px-6 py-3 font-bold uppercase tracking-wider hover:bg-gray-800 shadow-[4px_4px_0px_0px_rgba(167,243,208,1)]">
-          {busy ? "Saving…" : "Save Changes"}
+        <button type="submit" disabled={busy} data-testid="save-profile-btn" className="bg-[#4A7C6F] text-white rounded-lg px-5 py-2.5 text-sm font-medium hover:bg-[#3d6a5e] transition-colors disabled:opacity-50">
+          {busy ? "Saving…" : "Save changes"}
         </button>
       </form>
     </div>
@@ -80,8 +76,8 @@ const Profile = () => {
 
 const Field = ({ label, value, onChange, testid, placeholder }) => (
   <div>
-    <label className="block text-xs uppercase tracking-[0.15em] font-bold mb-1">{label}</label>
-    <input value={value} onChange={(e) => onChange(e.target.value)} data-testid={testid} placeholder={placeholder} className="w-full border-2 border-black rounded-md px-3 py-2"/>
+    <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
+    <input value={value} onChange={(e) => onChange(e.target.value)} data-testid={testid} placeholder={placeholder} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#4A7C6F]" />
   </div>
 );
 

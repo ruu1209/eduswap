@@ -12,26 +12,24 @@ const rules = [
 ];
 
 const Rules = () => (
-  <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12" data-testid="rules-page">
-    <p className="text-xs uppercase tracking-[0.15em] font-bold text-[#4B5563]">Community Rules & Terms</p>
-    <h1 className="text-4xl sm:text-5xl font-black tracking-tight mb-2">Keep EduSwap safe.</h1>
-    <p className="text-lg text-[#4B5563] mt-2 max-w-2xl">
-      By using EduSwap you agree to these basic rules. They exist so the platform stays trusted
-      and useful for everyone on campus.
+  <div className="max-w-2xl mx-auto px-4 sm:px-6 py-12" data-testid="rules-page">
+    <h1 className="text-2xl font-semibold text-[#1a1a1a] mb-2">Rules</h1>
+    <p className="text-gray-500 mb-8">
+      By using EduSwap you agree to these rules. They keep the platform trusted and useful for everyone.
     </p>
 
-    <div className="mt-8 bg-[#FFDDBF] border-2 border-black rounded-lg p-5 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-      <p className="font-bold">⚠ Important: EduSwap is offline-payments-only.</p>
-      <p className="text-sm mt-1">We are not a payment processor. All transactions are between you and the other student, in person. EduSwap is not responsible for losses from transactions.</p>
+    <div className="bg-amber-50 border border-amber-100 rounded-lg p-4 mb-8">
+      <p className="text-sm font-medium text-amber-800">EduSwap is offline-payments only.</p>
+      <p className="text-sm text-amber-700 mt-1">We are not a payment processor. All transactions happen between you and the other student, in person.</p>
     </div>
 
-    <ol className="mt-8 space-y-4">
+    <ol className="space-y-4">
       {rules.map(([t, d], i) => (
-        <li key={t} className="bg-white border-2 border-black rounded-lg p-5 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex gap-4">
-          <div className="bg-[#A7F3D0] border-2 border-black rounded-md w-9 h-9 flex items-center justify-center font-black flex-shrink-0">{i + 1}</div>
+        <li key={t} className="flex gap-3">
+          <span className="text-sm font-medium text-gray-400 mt-0.5 w-5 shrink-0">{i + 1}.</span>
           <div>
-            <p className="font-bold text-lg">{t}</p>
-            <p className="text-sm text-[#4B5563] mt-1 leading-relaxed">{d}</p>
+            <p className="text-sm font-medium text-[#1a1a1a]">{t}</p>
+            <p className="text-sm text-gray-500 mt-0.5 leading-relaxed">{d}</p>
           </div>
         </li>
       ))}

@@ -32,25 +32,24 @@ const Login = () => {
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-10" data-testid="login-page">
-      <div className="w-full max-w-md bg-white border-2 border-black rounded-lg shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] p-8">
-        <p className="text-xs uppercase tracking-[0.15em] font-bold text-[#4B5563]">EduSwap</p>
-        <h1 className="text-3xl font-black tracking-tight mb-1">Log in</h1>
-        <p className="text-sm text-[#4B5563] mb-6">VIT students only — @vitstudent.ac.in</p>
+      <div className="w-full max-w-sm">
+        <h1 className="text-xl font-semibold text-[#1a1a1a] mb-1">Log in</h1>
+        <p className="text-sm text-gray-500 mb-6">Use your @vitstudent.ac.in email</p>
         <form onSubmit={submit} className="space-y-4">
           <div>
-            <label className="block text-xs uppercase tracking-[0.15em] font-bold mb-1">Email</label>
-            <input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} data-testid="login-email" className="w-full border-2 border-black rounded-md px-3 py-2"/>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} data-testid="login-email" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#4A7C6F] focus:ring-1 focus:ring-[#4A7C6F]/20" />
           </div>
           <div>
-            <label className="block text-xs uppercase tracking-[0.15em] font-bold mb-1">Password</label>
-            <input type="password" required value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} data-testid="login-password" className="w-full border-2 border-black rounded-md px-3 py-2"/>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+            <input type="password" required value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} data-testid="login-password" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#4A7C6F] focus:ring-1 focus:ring-[#4A7C6F]/20" />
           </div>
-          <button type="submit" disabled={busy} data-testid="login-submit" className="w-full bg-black text-white border-2 border-black rounded-md py-3 font-bold uppercase tracking-wider hover:bg-gray-800 shadow-[4px_4px_0px_0px_rgba(167,243,208,1)] disabled:opacity-50">
+          <button type="submit" disabled={busy} data-testid="login-submit" className="w-full bg-[#4A7C6F] text-white rounded-lg py-2.5 text-sm font-medium hover:bg-[#3d6a5e] transition-colors disabled:opacity-50">
             {busy ? "Logging in…" : "Log in"}
           </button>
         </form>
-        <p className="text-sm text-center mt-6">
-          New here? <Link to="/register" className="font-bold underline underline-offset-4">Create an account</Link>
+        <p className="text-sm text-center mt-6 text-gray-500">
+          Don't have an account? <Link to="/register" className="text-[#4A7C6F] font-medium hover:underline">Sign up</Link>
         </p>
       </div>
     </div>
