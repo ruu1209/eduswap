@@ -18,7 +18,7 @@ const VerifyOTP = () => {
     try {
       const res = await api.post("/auth/verify-otp", { email, otp });
       login(res.data.token, res.data.user);
-      toast.success("Verified! Welcome to EduSwap.");
+      toast.success("You're in! Welcome to EduSwap.");
       navigate("/");
     } catch (err) {
       toast.error(err.response?.data?.detail || "Invalid OTP");
@@ -31,7 +31,7 @@ const VerifyOTP = () => {
     try {
       const res = await api.post("/auth/resend-otp", { email });
       if (res.data.dev_otp) toast.success(`DEV mode — your OTP: ${res.data.dev_otp}`, { duration: 10000 });
-      else toast.success("OTP re-sent");
+      else toast.success("OTP re-sent to your email");
     } catch (err) {
       toast.error(err.response?.data?.detail || "Failed");
     }
@@ -39,33 +39,32 @@ const VerifyOTP = () => {
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-10" data-testid="verify-page">
-      <div className="w-full max-w-md bg-white border-2 border-black rounded-lg shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] p-8">
-        <p className="text-xs uppercase tracking-[0.15em] font-bold text-[#4B5563]">Last step</p>
-        <h1 className="text-3xl font-black tracking-tight mb-1">Verify your email</h1>
-        <p className="text-sm text-[#4B5563] mb-6">Enter the 6-digit code sent to your VIT email.</p>
+      <div className="w-full max-w-sm">
+        <h1 className="text-xl font-semibold text-[#1a1a1a] mb-1">Check your email</h1>
+        <p className="text-sm text-gray-500 mb-6">Enter the 6-digit code we sent to your VIT email.</p>
         <form onSubmit={verify} className="space-y-4">
           <div>
-            <label className="block text-xs uppercase tracking-[0.15em] font-bold mb-1">Email</label>
-            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} data-testid="verify-email" className="w-full border-2 border-black rounded-md px-3 py-2"/>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} data-testid="verify-email" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#4A7C6F] focus:ring-1 focus:ring-[#4A7C6F]/20" />
           </div>
           <div>
-            <label className="block text-xs uppercase tracking-[0.15em] font-bold mb-1">OTP Code</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Verification code</label>
             <input
               required
               value={otp}
               onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
               data-testid="verify-otp"
               maxLength={6}
-              className="w-full border-2 border-black rounded-md px-3 py-3 text-center text-2xl font-black tracking-[0.5em]"
-              placeholder="••••••"
+              className="w-full border border-gray-200 rounded-lg px-3 py-3 text-center text-lg tracking-[0.3em] font-medium focus:outline-none focus:border-[#4A7C6F] focus:ring-1 focus:ring-[#4A7C6F]/20"
+              placeholder="000000"
             />
           </div>
-          <button type="submit" disabled={busy} data-testid="verify-submit" className="w-full bg-black text-white border-2 border-black rounded-md py-3 font-bold uppercase tracking-wider hover:bg-gray-800 shadow-[4px_4px_0px_0px_rgba(167,243,208,1)] disabled:opacity-50">
-            {busy ? "Verifying…" : "Verify & Continue"}
+          <button type="submit" disabled={busy} data-testid="verify-submit" className="w-full bg-[#4A7C6F] text-white rounded-lg py-2.5 text-sm font-medium hover:bg-[#3d6a5e] transition-colors disabled:opacity-50">
+            {busy ? "Verifying…" : "Verify"}
           </button>
         </form>
-        <button onClick={resend} data-testid="resend-otp" className="mt-4 w-full text-sm font-bold uppercase tracking-wider underline underline-offset-4">
-          Resend code
+        <button onClick={resend} data-testid="resend-otp" className="mt-4 w-full text-sm text-gray-500 hover:text-[#4A7C6F] transition-colors">
+          Didn't get it? Resend code
         </button>
       </div>
     </div>

@@ -18,13 +18,7 @@ const CreateListing = () => {
   const navigate = useNavigate();
   const [meta, setMeta] = useState({ categories: [], conditions: [] });
   const [form, setForm] = useState({
-    title: "",
-    description: "",
-    price: "",
-    category: "",
-    condition: "",
-    campus_location: "",
-    images: [],
+    title: "", description: "", price: "", category: "", condition: "", campus_location: "", images: [],
   });
   const [busy, setBusy] = useState(false);
 
@@ -32,12 +26,9 @@ const CreateListing = () => {
     api.get("/categories").then((r) => setMeta(r.data));
     if (editing) {
       api.get(`/listings/${id}`).then((r) => setForm({
-        title: r.data.title || "",
-        description: r.data.description || "",
-        price: r.data.price ?? "",
-        category: r.data.category || "",
-        condition: r.data.condition || "",
-        campus_location: r.data.campus_location || "",
+        title: r.data.title || "", description: r.data.description || "",
+        price: r.data.price ?? "", category: r.data.category || "",
+        condition: r.data.condition || "", campus_location: r.data.campus_location || "",
         images: r.data.images || [],
       }));
     }
@@ -73,69 +64,63 @@ const CreateListing = () => {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8" data-testid="create-listing-page">
-      <h1 className="text-3xl sm:text-4xl font-black tracking-tight mb-6">
-        {editing ? "Edit Listing" : "Post a New Listing"}
+    <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8" data-testid="create-listing-page">
+      <h1 className="text-xl font-semibold text-[#1a1a1a] mb-6">
+        {editing ? "Edit listing" : "New listing"}
       </h1>
-      <form onSubmit={submit} className="bg-white border-2 border-black rounded-lg shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-6 space-y-4">
+      <form onSubmit={submit} className="space-y-4">
         <div>
-          <label className="block text-xs uppercase tracking-[0.15em] font-bold mb-1">Title *</label>
-          <input
-            value={form.title}
-            onChange={(e) => setForm({ ...form, title: e.target.value })}
-            data-testid="create-title"
-            required
-            className="w-full border-2 border-black rounded-md px-3 py-2"
-          />
+          <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
+          <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} data-testid="create-title" required className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#4A7C6F]" />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label className="block text-xs uppercase tracking-[0.15em] font-bold mb-1">Price (₹) *</label>
-            <input type="number" min="0" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} data-testid="create-price" required className="w-full border-2 border-black rounded-md px-3 py-2"/>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Price (₹)</label>
+            <input type="number" min="0" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} data-testid="create-price" required className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#4A7C6F]" />
           </div>
           <div>
-            <label className="block text-xs uppercase tracking-[0.15em] font-bold mb-1">Category *</label>
-            <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} data-testid="create-category" required className="w-full border-2 border-black rounded-md px-3 py-2 bg-white">
+            <label className="block text-sm font-medium text-gray-700 mb-1">Category</label>
+            <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} data-testid="create-category" required className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:border-[#4A7C6F]">
               <option value="">Select…</option>
               {meta.categories.map((c) => <option key={c}>{c}</option>)}
             </select>
           </div>
           <div>
-            <label className="block text-xs uppercase tracking-[0.15em] font-bold mb-1">Condition *</label>
-            <select value={form.condition} onChange={(e) => setForm({ ...form, condition: e.target.value })} data-testid="create-condition" required className="w-full border-2 border-black rounded-md px-3 py-2 bg-white">
+            <label className="block text-sm font-medium text-gray-700 mb-1">Condition</label>
+            <select value={form.condition} onChange={(e) => setForm({ ...form, condition: e.target.value })} data-testid="create-condition" required className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:border-[#4A7C6F]">
               <option value="">Select…</option>
               {meta.conditions.map((c) => <option key={c}>{c}</option>)}
             </select>
           </div>
         </div>
         <div>
-          <label className="block text-xs uppercase tracking-[0.15em] font-bold mb-1">Campus Location *</label>
-          <input value={form.campus_location} onChange={(e) => setForm({ ...form, campus_location: e.target.value })} data-testid="create-location" required placeholder="e.g. Men's Hostel Block A, MG Auditorium" className="w-full border-2 border-black rounded-md px-3 py-2"/>
+          <label className="block text-sm font-medium text-gray-700 mb-1">Where on campus?</label>
+          <input value={form.campus_location} onChange={(e) => setForm({ ...form, campus_location: e.target.value })} data-testid="create-location" required placeholder="e.g. Men's Hostel Block A" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#4A7C6F]" />
         </div>
         <div>
-          <label className="block text-xs uppercase tracking-[0.15em] font-bold mb-1">Description *</label>
-          <textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} data-testid="create-description" required rows={5} className="w-full border-2 border-black rounded-md px-3 py-2"/>
+          <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+          <textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} data-testid="create-description" required rows={4} className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#4A7C6F]" />
         </div>
         <div>
-          <label className="block text-xs uppercase tracking-[0.15em] font-bold mb-1">Images (up to 5)</label>
-          <div className="flex flex-wrap gap-3">
+          <label className="block text-sm font-medium text-gray-700 mb-1">Photos (up to 5)</label>
+          <div className="flex flex-wrap gap-2">
             {form.images.map((src, i) => (
-              <div key={i} className="relative w-24 h-24 border-2 border-black rounded-md overflow-hidden">
+              <div key={i} className="relative w-20 h-20 rounded-md overflow-hidden border border-gray-200">
                 <img src={src} alt="" className="w-full h-full object-cover" />
-                <button type="button" onClick={() => removeImage(i)} className="absolute top-0 right-0 bg-black text-white p-0.5"><X className="w-3 h-3"/></button>
+                <button type="button" onClick={() => removeImage(i)} className="absolute top-0.5 right-0.5 bg-black/60 text-white rounded-full p-0.5"><X className="w-3 h-3" /></button>
               </div>
             ))}
             {form.images.length < 5 && (
-              <label className="w-24 h-24 border-2 border-dashed border-black rounded-md flex flex-col items-center justify-center cursor-pointer hover:bg-[#FEF08A]" data-testid="upload-image-btn">
-                <Upload className="w-5 h-5" strokeWidth={3}/>
-                <span className="text-[10px] uppercase font-bold mt-1">Add</span>
-                <input type="file" accept="image/*" multiple className="hidden" onChange={onFiles}/>
+              <label className="w-20 h-20 border border-dashed border-gray-300 rounded-md flex flex-col items-center justify-center cursor-pointer hover:bg-gray-50 transition-colors" data-testid="upload-image-btn">
+                <Upload className="w-4 h-4 text-gray-400" />
+                <span className="text-[10px] text-gray-400 mt-0.5">Add</span>
+                <input type="file" accept="image/*" multiple className="hidden" onChange={onFiles} />
               </label>
             )}
           </div>
         </div>
-        <button type="submit" disabled={busy} data-testid="submit-listing-btn" className="bg-black text-white border-2 border-black rounded-md px-6 py-3 font-bold uppercase tracking-wider hover:bg-gray-800 shadow-[4px_4px_0px_0px_rgba(167,243,208,1)] disabled:opacity-50">
-          {busy ? "Saving…" : editing ? "Update Listing" : "Publish Listing"}
+        <button type="submit" disabled={busy} data-testid="submit-listing-btn" className="bg-[#4A7C6F] text-white rounded-lg px-5 py-2.5 text-sm font-medium hover:bg-[#3d6a5e] transition-colors disabled:opacity-50">
+          {busy ? "Saving…" : editing ? "Update listing" : "Publish listing"}
         </button>
       </form>
     </div>
